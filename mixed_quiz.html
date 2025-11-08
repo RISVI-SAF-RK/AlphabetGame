@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title id="page-title">Mixed Quiz - Question 1</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Global Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #ffffff; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Mobile Screen Container --- */
+        .mobile-container {
+            width: 375px;
+            max-width: 100%;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        /* --- Header (Volume) --- */
+        header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 25px 30px 0 30px;
+        }
+
+        header .icon-volume {
+            font-size: 32px;
+            color: #34C1F7; /* Light Blue Volume Icon */
+            cursor: pointer;
+        }
+
+        /* --- Main Content --- */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 30px;
+            width: 100%;
+        }
+        
+        /* --- Progress Bar --- */
+        .progress-container {
+            width: 100%;
+            margin-bottom: 50px;
+        }
+        #question-counter {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .progress-bar {
+            height: 8px;
+            background-color: #E0E0E0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%; 
+            background-color: #673AB7; /* Purple fill color */
+            transition: width 0.3s ease-out;
+        }
+
+        /* --- Question Text --- */
+        #quiz-question {
+            width: 100%;
+            font-size: 32px;
+            font-weight: 900;
+            color: #333;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        /* --- Answer Grid --- */
+        .answer-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .answer-btn {
+            padding: 15px 10px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            background-color: #E0E0E0; /* Default Grey */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            text-align: center;
+            pointer-events: auto;
+        }
+        
+        /* State Colors */
+        .answer-btn.correct {
+            background-color: #4CAF50; /* Green */
+            color: white;
+            box-shadow: 0 0 10px #4CAF50;
+        }
+        .answer-btn.incorrect {
+            background-color: #F44336; /* Red */
+            color: white;
+            box-shadow: 0 0 10px #F44336;
+        }
+        
+        /* Disable interaction after a choice is made */
+        .answer-grid.disabled .answer-btn {
+            pointer-events: none;
+        }
+
+        /* --- FEEDBACK MESSAGE (POSITIONED AT BOTTOM) --- */
+        #feedback-message {
+            position: absolute;
+            bottom: 80px; /* Positioned just above the footer */
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 900;
+            padding: 15px 0;
+            z-index: 20;
+            display: none;
+            color: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        .feedback-correct {
+            background-color: #4CAF50; /* Green */
+        }
+        .feedback-wrong {
+            background-color: #F44336; /* Red */
+        }
+
+        /* --- Footer --- */
+        footer {
+            height: 80px;
+            width: 100%;
+            position: absolute; /* Needed for feedback positioning */
+            bottom: 0;
+            background-color: #FF9800; /* Orange */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header>
+            <i class="fas fa-volume-up icon-volume"></i>
+        </header>
+
+        <main>
+            <div class="progress-container">
+                <p id="question-counter">Question 1/4</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <h1 id="quiz-question">Loading Question...</h1>
+
+            <div class="answer-grid" id="answer-grid">
+                </div>
+        </main>
+        
+        <div id="feedback-message"></div>
+
+        <footer></footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            let score = 0;
+            let currentQuestionIndex = 0;
+            const TOTAL_QUESTIONS = 4;
+            
+            // Quiz Data - Mapping all 4 questions
+            const quizData = [
+                { 
+                    question: "Which letter comes first in English Alphabet?", 
+                    options: ["C", "B", "A", "Z"], 
+                    correct: "A" 
+                },
+                { 
+                    question: "What shape has 3 sides?", 
+                    options: ["Cone", "Square", "Circle", "Triangle"], 
+                    correct: "Triangle" 
+                },
+                { 
+                    question: "A is for...", 
+                    options: ["Circle", "Apple", "Cat", "Banana"], 
+                    correct: "Apple" 
+                },
+                { 
+                    question: "What shape is round?", 
+                    options: ["Cylinder", "Cone", "Circle", "Square"], 
+                    correct: "Circle" 
+                }
+            ];
+
+            // --- DOM Elements ---
+            const questionCounterEl = document.getElementById('question-counter');
+            const progressFillEl = document.getElementById('progress-fill');
+            const quizQuestionEl = document.getElementById('quiz-question');
+            const answerGridEl = document.getElementById('answer-grid');
+            const feedbackMessageEl = document.getElementById('feedback-message');
+
+            // --- Core Functions ---
+
+            function loadQuestion(index) {
+                if (index >= TOTAL_QUESTIONS) {
+                    // Quiz is complete, save score and navigate to Score Card
+                    showScoreCard();
+                    return;
+                }
+
+                currentQuestionIndex = index;
+                const q = quizData[index];
+                const qNum = index + 1;
+                
+                // 1. Update Header & Progress
+                document.getElementById('page-title').textContent = `Mixed Quiz - Question ${qNum}`;
+                questionCounterEl.textContent = `Question ${qNum}/${TOTAL_QUESTIONS}`;
+                const progress = (qNum / TOTAL_QUESTIONS) * 100;
+                progressFillEl.style.width = `${progress}%`;
+                
+                // 2. Update Question Text
+                quizQuestionEl.textContent = q.question;
+
+                // 3. Update Answers
+                answerGridEl.innerHTML = '';
+                answerGridEl.classList.remove('disabled');
+                
+                const shuffledOptions = shuffleArray(q.options); 
+
+                shuffledOptions.forEach(option => {
+                    const btn = document.createElement('button');
+                    btn.className = 'answer-btn';
+                    btn.textContent = option;
+                    btn.setAttribute('data-answer', option);
+                    btn.addEventListener('click', handleAnswerClick);
+                    answerGridEl.appendChild(btn);
+                });
+            }
+
+            function handleAnswerClick(e) {
+                if (!e.target.classList.contains('answer-btn')) return;
+
+                const selectedAnswer = e.target.getAttribute('data-answer');
+                const correctAnswer = quizData[currentQuestionIndex].correct;
+                const isCorrect = selectedAnswer === correctAnswer;
+
+                // 1. Disable all buttons
+                answerGridEl.classList.add('disabled');
+
+                // 2. Highlight correct/incorrect answers
+                const allButtons = answerGridEl.querySelectorAll('.answer-btn');
+                allButtons.forEach(btn => {
+                    if (btn.getAttribute('data-answer') === correctAnswer) {
+                        btn.classList.add('correct');
+                    } else if (btn.getAttribute('data-answer') === selectedAnswer) {
+                        btn.classList.add('incorrect');
+                    }
+                });
+
+                // 3. Show Feedback Message (at the bottom)
+                if (isCorrect) {
+                    score++;
+                    showFeedback('Correct Answer', 'feedback-correct');
+                } else {
+                    showFeedback('Wrong Answer', 'feedback-wrong');
+                }
+
+                // 4. Navigate to next question after a delay
+                setTimeout(() => {
+                    loadQuestion(currentQuestionIndex + 1);
+                }, 1500); 
+            }
+
+            function showFeedback(text, className) {
+                feedbackMessageEl.textContent = text;
+                feedbackMessageEl.className = '';
+                feedbackMessageEl.classList.add(className);
+                feedbackMessageEl.style.display = 'block';
+
+                setTimeout(() => {
+                    feedbackMessageEl.style.display = 'none';
+                }, 1400); 
+            }
+            
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+            
+            // --- Navigation to Score Card (Requires separate score_card.html file) ---
+
+            function showScoreCard() {
+                // Save the final score and total questions to localStorage
+                localStorage.setItem('quizFinalScore', score);
+                localStorage.setItem('quizTotalQuestions', TOTAL_QUESTIONS);
+                
+                // Navigate to the separate Score Card HTML file
+                window.location.href = 'score_card.html'; 
+            }
+
+            // --- Initialization ---
+            loadQuestion(0);
+        });
+    </script>
+
+</body>
+</html>

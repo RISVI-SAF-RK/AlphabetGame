@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Quiz Score Card</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght=700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Global Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f2f5; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Mobile Screen Container --- */
+        .mobile-container {
+            width: 375px;
+            max-width: 100%;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- Score Card Content --- */
+        .score-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .trophy-icon {
+            font-size: 100px;
+            color: #FFD700; /* Gold */
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.2));
+        }
+
+        .score-title {
+            font-size: 40px;
+            font-weight: 900;
+            color: #4A90E2; /* Blue */
+            margin-bottom: 10px;
+        }
+
+        .score-display {
+            font-size: 60px;
+            font-weight: 900;
+            color: #4CAF50; /* Green */
+            border: 4px solid #4CAF50;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            background-color: #E8F5E9; /* Light green background */
+        }
+
+        #score-message {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 50px;
+            font-style: italic;
+            padding: 0 20px;
+        }
+
+        .btn-home {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: white;
+            /* Red Gradient from Home Icon */
+            background: linear-gradient(to top, #E53935, #FF5252); 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-home:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="score-container">
+            <i class="fas fa-trophy trophy-icon"></i>
+            <h1 class="score-title">Quiz Completed!</h1>
+            
+            <div class="score-display">
+                <span id="final-score-text">--/--</span>
+            </div>
+
+            <p id="score-message">Loading message...</p>
+
+            <button class="btn-home" id="back-to-home-btn" onclick="window.location.href='Home.html'">
+                <i class="fas fa-home" style="margin-right: 10px;"></i> Back to Home
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const finalScoreEl = document.getElementById('final-score-text');
+            const scoreMessageEl = document.getElementById('score-message');
+            const homeButton = document.getElementById('back-to-home-btn');
+
+            // --- Retrieve Score from Local Storage ---
+            const score = parseInt(localStorage.getItem('quizFinalScore')) || 0;
+            const total = parseInt(localStorage.getItem('quizTotalQuestions')) || 4;
+
+            // 1. Update Score Display
+            finalScoreEl.textContent = `${score}/${total}`;
+            
+            // 2. Generate and Display Message
+            const percentage = (score / total) * 100;
+            let message = "Keep practicing, you're on your way!";
+            
+            if (percentage === 100) {
+                message = "🎉 Perfect Score! You're a star! ✨";
+            } else if (percentage >= 75) {
+                message = "🌟 Excellent work! Almost perfect!";
+            } else if (percentage >= 50) {
+                message = "👍 Great job! A little more practice will get you 100%.";
+            } else {
+                 message = "📚 Good effort! Let's review the letters and shapes!";
+            }
+            scoreMessageEl.textContent = message;
+
+            // 3. Set up Home Button Navigation
+            homeButton.addEventListener('click', () => {
+                // In a real app, this redirects to your main Home Screen file (WF1-HOME.png)
+                // For simulation purposes, we'll alert and redirect to the first quiz file.
+                
+                alert('Navigating back to Home Screen (Simulated).');
+                // You would typically redirect to 'WF1-HOME.html' here.
+                window.location.href = 'Home.html'; // Redirecting to quiz start for easy testing
+            });
+        });
+    </script>
+
+</body>
+</html>

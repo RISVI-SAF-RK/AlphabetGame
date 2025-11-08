@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Play Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Blinking Animation Keyframes --- */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background-color: #e67e22; /* Orange background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            overflow: hidden; /* Prevent scroll for absolute elements */
+        }
+
+        /* Mobile Container */
+        .mobile-container {
+            width: 375px; /* Typical mobile width */
+            height: 812px; /* Typical mobile height */
+            background-color: #cc6d1f; /* Slightly darker orange */
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Welcome Text */
+        .welcome-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: #4A2B0F; /* Dark brown/gold-ish color */
+            line-height: 1.2;
+            margin-bottom: 25px;
+        }
+
+        .welcome-text span {
+            display: block;
+        }
+
+        /* Description Box */
+        .description-box {
+            background-color: rgba(255, 255, 255, 0.4); /* Semi-transparent white */
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin-bottom: 40px;
+            font-size: 14px;
+            color: #4A2B0F;
+            text-align: left;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 85%;
+        }
+
+        /* Shapes and Letters Section */
+        .visual-elements {
+            position: relative;
+            width: 100%;
+            height: 235px; /* Adjust height as needed */
+            margin-bottom: 2px;
+        }
+
+        .visual-elements .shape,
+        .visual-elements .letter {
+            position: absolute;
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.3)); /* Shadow for depth */
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+        }
+
+        .letter {
+            font-size: 80px;
+            color: #ffffff; /* White letters */
+            transform: rotate(-10deg);
+        }
+
+        .letter.a { top: 10px; left: 20%; color: #8BC34A; transform: rotate(5deg); } /* Green A */
+        .letter.b { top: 100px; left: 10%; color: #3498db; transform: rotate(-15deg); } /* Blue B */
+        .letter.c { top: 190px; left: 30%; color: #9B59B6; transform: rotate(10deg); } /* Purple C */
+
+        .shape {
+            width: 100px;
+            height: 100px;
+        }
+
+        /* Star Shape */
+        .shape.star {
+            width: 0;
+            height: 0;
+            border-right: 50px solid transparent;
+            border-left: 50px solid transparent;
+            border-bottom: 35px solid #F1C40F; /* Yellow */
+            position: relative;
+            transform: rotate(35deg); /* Slight rotation */
+            top: 40px;
+            left: 40%;
+        }
+        .shape.star:before {
+            content: '';
+            width: 0;
+            height: 0;
+            border-right: 50px solid transparent;
+            border-left: 50px solid transparent;
+            border-top: 35px solid #F1C40F; /* Yellow */
+            position: absolute;
+            top: 15px;
+            left: -50px;
+        }
+
+        /* Square Shape */
+        .shape.square {
+            background-color: #27AE60; /* Darker Green */
+            top: 20px;
+            left: 65%;
+            transform: rotate(10deg);
+        }
+
+        /* Circle Shape */
+        .shape.circle {
+            background-color: #3498db; /* Blue */
+            border-radius: 50%;
+            width: 90px;
+            height: 90px;
+            top: 110px;
+            left: 35%;
+            transform: rotate(-5deg);
+        }
+
+        /* Triangle Shape */
+        .shape.triangle {
+            width: 0;
+            height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 100px solid #E74C3C; /* Red */
+            top: 120px;
+            left: 55%;
+            transform: rotate(20deg);
+            filter: drop-shadow(3px 3px 5px rgba(0,0,0,0.3)); /* Shadow for depth */
+        }
+
+
+        /* "Click Here!" Text - ADDED BLINKING ANIMATION */
+        .click-here-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #4A2B0F;
+            margin-bottom: 15px;
+            align-self: flex-start; /* Align to the left within the container */
+            padding-left: 20px; /* Match container padding */
+            /* Apply blinking animation */
+            animation: blink 1.5s infinite;
+        }
+
+        /* Button */
+        .play-button {
+            background-color: #f7dc6f; /* Light yellow/gold */
+            border: none;
+            border-radius: 30px;
+            padding: 18px 30px;
+            font-size: 18px;
+            font-weight: 800;
+            color: #4A2B0F; /* Dark brown/gold-ish color */
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.2s;
+            width: 85%; /* Make button wide */
+            letter-spacing: 0.5px;
+        }
+
+        .play-button:hover {
+            background-color: #fce781;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="welcome-text">
+            <span>Welcome</span>
+            <span>To</span>
+            <span>ABC & Shapes</span>
+            <span>Play Lab</span>
+        </div>
+
+        <div class="description-box">
+            "ABC & Shapes Play Lab helps little learners hear letters, trace, and spot shapes—one fun tap at a time."
+        </div>
+
+        <div class="visual-elements">
+            <div class="letter a">A</div>
+            <div class="letter b">B</div>
+            <div class="letter c">C</div>
+            <div class="shape star"></div>
+            <div class="shape square"></div>
+            <div class="shape circle"></div>
+            <div class="shape triangle"></div>
+        </div>
+
+        <div class="click-here-text">
+            Click Here!
+        </div>
+
+        <button class="play-button" id="play-button">
+            Let's Play To Grow Your Knowledge !
+        </button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const playButton = document.getElementById('play-button');
+            
+            // Add click listener to navigate to Home.html
+            playButton.addEventListener('click', () => {
+                // Navigate to the next page in the workflow
+                window.location.href = 'Home.html'; 
+            });
+        });
+    </script>
+
+</body>
+</html>

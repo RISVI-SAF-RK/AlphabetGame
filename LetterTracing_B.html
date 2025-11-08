@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Trace the Letter B</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Global Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            touch-action: none; /* Prevents scroll/highlight on mobile while drawing */
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Mobile Screen Container --- */
+        .mobile-container {
+            width: 375px;
+            max-width: 100%;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- Header Section --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px 15px 30px;
+        }
+
+        header .icon {
+            font-size: 32px;
+            cursor: pointer;
+        }
+        
+        /* NEW: Removes default button styling in header */
+        header button {
+            background: none;
+            border: none;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        header .icon-back { color: #4A90E2; }
+        header .icon-home { color: #E53935; }
+        header .icon-volume { color: #34C1F7; }
+        
+        /* --- Main Content --- */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #C62828; /* Dark Red */
+            line-height: 1.3;
+            margin-top: 10px;
+        }
+        
+        .title .icon-pencil {
+            font-size: 24px;
+            color: #E53935;
+            transform: rotate(-30deg);
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* --- Success Message (Hidden by default) --- */
+        #success-message {
+            display: none;
+            font-size: 32px;
+            font-weight: 900;
+            color: #4CAF50; /* Green */
+            margin-top: 10px;
+        }
+
+        /* --- Tracing Area --- */
+        .tracing-area {
+            position: relative;
+            width: 300px;
+            height: 350px;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* The drawing canvas (on top) */
+        #tracing-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            cursor: crosshair;
+        }
+
+        /* The hollow letter 'B' (behind) */
+        .hollow-letter {
+            position: absolute;
+            font-size: 300px;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 4px #E0E0E0; /* Hollow effect */
+            text-stroke: 4px #E0E0E0;
+            z-index: 1;
+            /* Center the letter */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- Tracing Guides (Arrows & Dot) --- */
+        .guide {
+            position: absolute;
+            color: #E53935; /* Red */
+            z-index: 5;
+            font-size: 24px;
+            font-weight: 900;
+        }
+        
+        /* Start Dot (Left Side) */
+        .guide.dot {
+            width: 20px;
+            height: 20px;
+            background-color: #3D5AFE; /* Blue */
+            border-radius: 50%;
+            top: 175px;
+            left: 30px;
+            /* This is the approximate start point for the vertical line */
+        }
+        
+        /* Vertical line arrow (down) */
+        .guide.arrow-v-line { 
+            top: 140px; 
+            left: 45px; 
+            font-size: 30px;
+            transform: rotate(90deg); /* points down */
+            height: 100px; 
+            overflow: hidden; /* Hide excess arrow */
+        }
+
+        /* Arrows on the right side of the letter B (Approximation) */
+        .guide.arrow-h-top { top: 30px; left: 160px; }
+        .guide.arrow-curve-1 { top: 120px; left: 245px; transform: rotate(-45deg); }
+        .guide.arrow-mid-right { top: 200px; left: 245px; }
+        .guide.arrow-curve-2 { top: 280px; left: 245px; transform: rotate(45deg); }
+        .guide.arrow-h-bottom { bottom: 30px; left: 160px; }
+        
+        /* Arrow at the bottom pointing left */
+        .guide.arrow-h-left { bottom: 30px; left: 90px; }
+
+        /* --- Footer Section --- */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            width: 100%;
+            background-color: #ff9706; /* Darker orange from footer */
+            border-top: 1px solid #ff8800;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 20px;
+            padding: 12px 30px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-skip {
+            background-color: #FFC107; /* Yellow */
+            color: #333;
+        }
+        .btn-skip:hover {
+            background-color: #FFD54F;
+        }
+
+        /* Disabled state for Next button */
+        #next-btn {
+            background: linear-gradient(to top, #BDBDBD, #E0E0E0); /* Grey gradient */
+            color: #fff;
+            cursor: not-allowed;
+        }
+        
+        /* Active state (added by JS) */
+        #next-btn.active {
+            background: linear-gradient(to top, #4A90E2, #6AABF8); /* Blue gradient */
+            color: #fff;
+            cursor: pointer;
+        }
+        #next-btn.active:hover {
+            background: linear-gradient(to top, #5aa1f0, #7bbcf9);
+        }
+        
+        .pagination-dots {
+            display: flex;
+            gap: 6px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #E0E0E0; /* Inactive dot */
+        }
+        .dot.active {
+            background-color: #ffffff; /* Active dot - changed to white for contrast */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header>
+           <button onclick="window.location.href='LetterCard_B.html'"><i class="fas fa-arrow-left icon icon-back"></i></button>
+           <button onclick="window.location.href='Home.html'"><i class="fas fa-home icon icon-home"></i></button>
+           <button id="volume-btn"><i class="fas fa-volume-up icon icon-volume"></i></button>
+        </header>
+
+        <main>
+            <h1 id="success-message">Done!</h1>
+
+            <h2 class="title" id="page-title">
+                Now Try Trace The Letter 'B' Correctly'
+                <i class="fas fa-pencil-alt icon-pencil"></i>
+            </h2>
+            
+            <div class="tracing-area">
+                <div class="hollow-letter">B</div>
+
+                <canvas id="tracing-canvas"></canvas>
+
+                <div class="guide dot"></div>
+                <i class="fas fa-arrow-down guide arrow-v-line"></i>
+
+                <i class="fas fa-arrow-right guide arrow-h-top"></i>
+                <i class="fas fa-arrow-right guide arrow-curve-1" style="top: 150px; left: 240px; transform: rotate(-90deg);"></i>
+                <i class="fas fa-arrow-right guide arrow-mid-right" style="top: 220px; left: 240px; transform: rotate(-90deg);"></i>
+
+                <i class="fas fa-arrow-right guide arrow-curve-2" style="top: 250px; left: 240px; transform: rotate(-90deg);"></i>
+                <i class="fas fa-arrow-right guide arrow-h-bottom"></i>
+                
+                <i class="fas fa-arrow-left guide arrow-h-left"></i>
+            </div>
+        </main>
+
+        <footer>
+            <button class="btn btn-skip" onclick="window.location.href='Selecting_Letters.html'">Skip</button>
+            
+            <div class="pagination-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <button class="btn" id="next-btn" disabled onclick="window.location.href='Selecting_Letters.html'">Next</button>
+        </footer>
+    </div>
+
+    <script>
+        // UPDATED: Wrapped all JS in one listener
+        window.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Get DOM Elements ---
+            const canvas = document.getElementById('tracing-canvas');
+            const ctx = canvas.getContext('2d');
+            const successMessage = document.getElementById('success-message');
+            const nextButton = document.getElementById('next-btn');
+            const titleElement = document.getElementById('page-title'); // Use new ID
+            const volumeBtn = document.getElementById('volume-btn'); // Use new ID
+
+            // --- Speech Synthesis Setup ---
+            let womanVoice = null;
+
+            function loadVoices() {
+                let voices = speechSynthesis.getVoices();
+                if (!voices.length) return;
+                
+                womanVoice = voices.find(v => v.name === 'Google US English' && v.lang.startsWith('en')) ||
+                             voices.find(v => v.name === 'Samantha' && v.lang.startsWith('en')) ||
+                             voices.find(v => v.name === 'Tessa' && v.lang.startsWith('en')) ||
+                             voices.find(v => v.lang === 'en-US' && v.name.includes('Female')) ||
+                             voices.find(v => v.lang === 'en-US') ||
+                             voices[0];
+            }
+
+            function getTextToSpeak() {
+                if (successMessage.style.display === 'block') {
+                    return "Done! Great job!";
+                } else {
+                    // Clean up text content just in case
+                    return titleElement.textContent.replace(/\s+/g, ' ').trim();
+                }
+            }
+
+            function speak(text) {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                }
+                const utterance = new SpeechSynthesisUtterance(text);
+                if (womanVoice) {
+                    utterance.voice = womanVoice;
+                }
+                utterance.pitch = 1;
+                utterance.rate = 1;
+                speechSynthesis.speak(utterance);
+            }
+
+            loadVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+
+            volumeBtn.addEventListener('click', () => {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel();
+                } else {
+                    const text = getTextToSpeak();
+                    speak(text);
+                }
+            });
+
+            // --- Canvas & Tracing Setup ---
+            
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            ctx.strokeStyle = '#3D5AFE'; // Blue drawing color
+            ctx.lineWidth = 20;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            let isDrawing = false;
+            let traceComplete = false;
+
+            // --- Success "Finish Line" for 'B' (User's provided logic) ---
+            const finishZone = {
+                x: 60, // Start X-coordinate
+                y: 50, // Start Y-coordinate
+                width: 30, // 30px wide
+                height: 250  // 250px high (covering the vertical line)
+            };
+            
+            function getCoords(e) {
+                const rect = canvas.getBoundingClientRect();
+                let x, y;
+
+                if (e.touches) {
+                    x = e.touches[0].clientX - rect.left;
+                    y = e.touches[0].clientY - rect.top;
+                } else {
+                    x = e.clientX - rect.left;
+                    y = e.clientY - rect.top;
+                }
+                return { x, y };
+            }
+
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('touchstart', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('touchmove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('touchend', stopDrawing);
+            canvas.addEventListener('mouseleave', stopDrawing);
+
+            function startDrawing(e) {
+                e.preventDefault();
+                if (traceComplete) return; 
+                
+                isDrawing = true;
+                const { x, y } = getCoords(e);
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+            }
+
+            function draw(e) {
+                e.preventDefault();
+                if (!isDrawing) return;
+
+                const { x, y } = getCoords(e);
+                ctx.lineTo(x, y);
+                ctx.stroke();
+
+                checkSuccess(x, y);
+            }
+
+            function stopDrawing() {
+                isDrawing = false;
+            }
+
+            function checkSuccess(x, y) {
+                if (traceComplete) return; 
+
+                const inZone = 
+                    x > finishZone.x && 
+                    x < finishZone.x + finishZone.width &&
+                    y > finishZone.y && 
+                    y < finishZone.y + finishZone.height;
+
+                if (inZone) {
+                    traceComplete = true; // Stop checking
+                    onTraceComplete();
+                }
+            }
+
+            function onTraceComplete() {
+                // 1. Hide the tracing instructions
+                titleElement.style.display = 'none';
+                
+                // 2. Show "Done!" message
+                successMessage.style.display = 'block';
+
+                // 3. Enable and activate the "Next" button
+                nextButton.disabled = false;
+                nextButton.classList.add('active');
+                
+                // 4. UPDATED: Play success sound
+                speak("Done! Great job!");
+            }
+        });
+    </script>
+
+</body>
+</html>

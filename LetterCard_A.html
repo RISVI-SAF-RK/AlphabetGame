@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter Card: A</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Global Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Mobile Screen Container --- */
+        .mobile-container {
+            width: 375px;
+            max-width: 100%;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- Header Section --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px 15px 30px;
+        }
+
+        header .icon {
+            font-size: 32px;
+            cursor: pointer;
+        }
+        
+        /* --- Make header buttons look like buttons (no default style) --- */
+        header button {
+            background: none;
+            border: none;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        header .icon-back {
+            color: #4A90E2; /* Blue */
+        }
+
+        header .icon-home {
+            color: #E53935; /* Red */
+        }
+
+        header .icon-volume {
+            color: #34C1F7; /* Light Blue */
+        }
+        
+        /* --- Main Content --- */
+        main {
+            flex-grow: 1; /* Allows main to fill available space */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .icon-magnify {
+            font-size: 36px;
+            color: #4A90E2; /* Blue */
+            margin-bottom: 8px;
+        }
+
+        .sentence {
+            font-size: 20px;
+            font-weight: 700;
+            color: #34C1F7; /* Light Blue */
+            margin-bottom: 15px;
+        }
+
+        .big-letter {
+            font-size: 200px;
+            font-weight: 900;
+            color: #E53935; /* Red */
+            line-height: 1; /* Reduces extra space above/below letter */
+            margin-bottom: 15px;
+        }
+
+        .item-image {
+            width: 250px;
+            height: 250px;
+            border: 3px solid #333;
+            border-radius: 10px;
+            object-fit: cover; /* Ensures image fills the box nicely */
+            margin-bottom: 15px;
+        }
+
+        .word-association {
+            font-size: 32px;
+            font-weight: 800;
+            color: #4CAF50; /* Green */
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            width: 100%;
+            background-color: #ffb700;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 20px;
+            padding: 12px 30px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-skip {
+            background-color: #FFC107; /* Yellow */
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-skip:hover {
+            background-color: #FFD54F;
+        }
+
+        .btn-next {
+            background-color: #BDBDBD; /* Grey */
+            color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .btn-next:hover {
+            background-color: #9E9E9E;
+        }
+        
+        .pagination-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #E0E0E0; /* Inactive dot */
+        }
+
+        .dot.active {
+            background-color: #9E9E9E; /* Active dot */
+        }
+
+    </style>
+</head><body>
+
+    <div class="mobile-container">
+        <header>
+            <button onclick="window.location.href='Selecting_Letters.html'"><i class="fas fa-arrow-left icon icon-back"></i></button>
+            <button onclick="window.location.href='Home.html'"><i class="fas fa-home icon icon-home"></i></button>
+            <button id="volume-btn"><i class="fas fa-volume-up icon icon-volume"></i></button>
+        </header>
+
+        <main>
+            <i class="fas fa-search icon-magnify"></i>
+            <p class="sentence">"A" is the first letter of the English alphabet !</p>
+            
+            <div class="big-letter">A</div>
+
+            <img src="components/Apple.png" alt="An apple" class="item-image">
+
+            <p class="word-association">A = Apple</p>
+        </main>
+
+        <footer>
+            <div class="pagination-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <button class="btn btn-next" onclick="window.location.href='LetterTracing_A.html'">Next</button>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const volumeBtn = document.getElementById('volume-btn');
+            let womanVoice = null;
+
+            // Load and select a female voice
+            function loadVoices() {
+                let voices = speechSynthesis.getVoices();
+                if (!voices.length) {
+                    return; // Wait for event to fire
+                }
+                
+                womanVoice = voices.find(v => v.name === 'Google US English' && v.lang.startsWith('en'));
+                if (!womanVoice) womanVoice = voices.find(v => v.name === 'Samantha' && v.lang.startsWith('en'));
+                if (!womanVoice) womanVoice = voices.find(v => v.name === 'Tessa' && v.lang.startsWith('en'));
+                if (!womanVoice) womanVoice = voices.find(v => v.lang === 'en-US' && v.name.includes('Female'));
+                if (!womanVoice) womanVoice = voices.find(v => v.lang === 'en-US');
+                if (!womanVoice) womanVoice = voices[0];
+            }
+
+            // Get the correct text to speak
+            function getTextToSpeak() {
+                const sentence = document.querySelector('.sentence').textContent;
+                // Cleans up "A = Apple" to "A is for Apple"
+                const association = document.querySelector('.word-association').textContent.replace('=', 'is for');
+                
+                // Combine them into a single, natural-sounding phrase
+                return sentence + ". " + association + ".";
+            }
+
+            // Speak the given text
+            function speak(text) {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel(); // Stop current speech
+                }
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                if (womanVoice) {
+                    utterance.voice = womanVoice;
+                }
+                utterance.pitch = 1;
+                utterance.rate = 1;
+                speechSynthesis.speak(utterance);
+            }
+
+            // Initialize voice list
+            loadVoices();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = loadVoices;
+            }
+
+            // Add click listener to the volume button
+            volumeBtn.addEventListener('click', () => {
+                if (speechSynthesis.speaking) {
+                    speechSynthesis.cancel(); // If speaking, click stops it
+                } else {
+                    // --- THIS IS THE FIX ---
+                    // It now correctly calls getTextToSpeak() instead of getTextToSweet()
+                    const text = getTextToSpeak(); 
+                    speak(text);
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

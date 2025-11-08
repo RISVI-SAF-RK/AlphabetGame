@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Letter</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Global Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Mobile Screen Container --- */
+        .mobile-container {
+            width: 375px;
+            max-width: 100%;
+            height: 812px;
+            background-color: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- Header Section --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+        }
+
+        header .icon {
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        /* Added to make icons clickable buttons */
+        header button {
+            background: none;
+            border: none;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        header .icon-back {
+            color: #0077ff; /* Blue */
+        }
+
+        header .icon-home {
+            color: #E53935; /* Red */
+        }
+
+        /* --- Main Content --- */
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .icon-book {
+            font-size: 48px;
+            color: #9E9E9E; /* Grey */
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #F5A623; /* Gold/Yellow */
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .icon-check {
+            font-size: 28px;
+            color: #4CAF50; /* Green */
+            margin: 10px 0 20px 0;
+        }
+
+        /* --- Letter Grid --- */
+        .letter-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 320px; /* Constrains the grid width */
+        }
+
+        .letter-btn {
+            aspect-ratio: 1 / 1; /* Makes buttons perfectly square */
+            border: none;
+            border-radius: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .letter-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Special style for Z button to center it on the last row */
+        .letter-btn.z-btn {
+            grid-column: 3; /* Places it in the 3rd column of the 6th row */
+        }
+
+        /* --- Footer Quote Section --- */
+        .quote-section {
+            margin-top: auto; /* Pushes this section to the bottom */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 25px 40px 25px; /* Extra bottom padding */
+        }
+
+        .icon-pencil {
+            font-size: 36px;
+            color: #D32F2F; /* Red */
+        }
+
+        .quote {
+            font-size: 17px;
+            font-weight: 700;
+            font-style: italic;
+            color: #C62828; /* Dark red/brown */
+            line-height: 1.4;
+        }
+
+        /* --- Button Color Palette --- */
+        .c-green-light { background-color: #8BC34A; } /* A, G, T */
+        .c-lime { background-color: #DCE775; } /* B, W */
+        .c-yellow { background-color: #FFEE58; } /* C */
+        .c-blue-dark { background-color: #3D5AFE; color: #fff; } /* D, X */
+        .c-green-pale { background-color: #AED581; } /* E */
+        .c-pink { background-color: #EC407A; color: #fff; } /* F, Y */
+        .c-cyan { background-color: #26C6DA; } /* H, Q */
+        .c-red { background-color: #EF5350; color: #fff; } /* I, S */
+        .c-purple-dark { background-color: #7E57C2; color: #fff; } /* J, P */
+        .c-red-orange { background-color: #F06292; color: #fff; } /* K (approx) */
+        .c-purple-light { background-color: #AB47BC; color: #fff; } /* L, R */
+        .c-salmon { background-color: #FFAB91; } /* M */
+        .c-brown { background-color: #795548; color: #fff; } /* N */
+        .c-orange { background-color: #FFA726; } /* O */
+        .c-peach { background-color: #FFCCBC; } /* U */
+        .c-teal { background-color: #26A69A; color: #fff; } /* V */
+        .c-green-dark { background-color: #388E3C; color: #fff; } /* Z */
+        .c-text-dark { color: #333; }
+        .c-text-light { color: #fff; }
+
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <header>
+           <button onclick="window.location.href='Home.html'"><i class="fas fa-arrow-left icon icon-back"></i></button>
+           <button onclick="window.location.href='Home.html'"><i class="fas fa-home icon icon-home"></i></button>
+        </header>
+
+        <main>
+            <i class="fas fa-book-open icon-book"></i>
+            <h1 class="title">"Let's Select Letter<br>To Practice"</h1>
+            <i class="fas fa-check icon-check"></i>
+
+            <div class="letter-grid">
+                <button class="letter-btn c-green-light c-text-dark" onclick="window.location.href='LetterCard_A.html'">A</button>
+                <button class="letter-btn c-lime c-text-dark" onclick="window.location.href='LetterCard_B.html'">B</button>
+                <button class="letter-btn c-yellow c-text-dark">C</button>
+                <button class="letter-btn c-blue-dark c-text-light">D</button>
+                <button class="letter-btn c-green-pale c-text-dark">E</button>
+                <button class="letter-btn c-pink c-text-light">F</button>
+                <button class="letter-btn c-green-light c-text-dark">G</button>
+                <button class="letter-btn c-cyan c-text-dark">H</button>
+                <button class="letter-btn c-red c-text-light">I</button>
+                <button class="letter-btn c-purple-dark c-text-light">J</button>
+                <button class="letter-btn c-red c-text-light">K</button>
+                <button class="letter-btn c-purple-light c-text-light">L</button>
+                <button class="letter-btn c-salmon c-text-dark">M</button>
+                <button class="letter-btn c-brown c-text-light">N</button>
+                <button class="letter-btn c-orange c-text-dark">O</button>
+                <button class="letter-btn c-purple-dark c-text-light">P</button>
+                <button class="letter-btn c-cyan c-text-dark">Q</button>
+                <button class="letter-btn c-purple-light c-text-light">R</button>
+                <button class="letter-btn c-red c-text-light">S</button>
+                <button class="letter-btn c-green-light c-text-dark">T</button>
+                <button class="letter-btn c-peach c-text-dark">U</button>
+                <button class="letter-btn c-teal c-text-light">V</button>
+                <button class="letter-btn c-lime c-text-dark">W</button>
+                <button class="letter-btn c-blue-dark c-text-light">X</button>
+                <button class="letter-btn c-pink c-text-light">Y</button>
+                <button class="letter-btn c-green-dark c-text-light z-btn">Z</button>
+            </div>
+        </main>
+
+        <footer class="quote-section">
+            <i class="fas fa-pencil icon-pencil"></i>
+            <p class="quote">" A problem is a chance<br>for you to do your best "</p>
+        </footer>
+    </div>
+
+</body>
+</html>
